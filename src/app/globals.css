@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-primary: #0a0906;
+    --bg-secondary: #121110;
+    --bg-card: #181614;
+    --bg-card-hover: #201e1a;
+    --border-subtle: rgba(240, 235, 228, 0.08);
+    --border-focus: rgba(200, 150, 90, 0.35);
+    
+    --text-primary: #faf7f3;
+    --text-secondary: #c8c2bb;
+    --text-muted: #8d8780;
+    
+    --accent: #c8965a;
+    --accent-dim: #9a6e3f;
+    --accent-glow: rgba(200, 150, 90, 0.12);
+    
+    --success: #5a8f6e;
+    --success-dim: rgba(90, 143, 110, 0.15);
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0906;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #282522;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3630;
+  }
+}
+
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.hairline-border {
+  border: 1px solid var(--border-subtle);
+}
+
+.hairline-border-hover:hover {
+  border-color: var(--border-focus);
+}
+
+.glow-brand {
+  box-shadow: 0 0 20px -5px var(--accent-glow);
+}
+
