@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Linkedin, Github, Copy, Check, Send, ExternalLink, Globe } from "lucide-react";
+import { Mail, Linkedin, Github, Copy, Check, Send, ExternalLink, Globe, MapPin } from "lucide-react";
+import { USER_PROFILE } from "@/data/projects";
 
 export function ContactSection() {
   const [copied, setCopied] = useState(false);
@@ -34,7 +35,7 @@ export function ContactSection() {
             Initiate Contact
           </h2>
           <p className="mt-2 text-sm text-[#8d8780] font-mono">
-            Available for technical architecture, AI systems advisory, founding engineering roles, and contracts.
+            Open for internships, junior full-stack developer opportunities, and technical collaborations.
           </p>
         </div>
 
@@ -43,7 +44,7 @@ export function ContactSection() {
           <div className="lg:col-span-5 space-y-4">
             {/* LinkedIn Card */}
             <a
-              href="https://www.linkedin.com/in/noorulahamedm/"
+              href={USER_PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="p-5 rounded-lg border border-white/[0.08] bg-[#121110] hover:border-[#c8965a]/50 hover:bg-[#161513] transition-all flex items-center justify-between group block"
@@ -66,7 +67,7 @@ export function ContactSection() {
 
             {/* GitHub Card */}
             <a
-              href="https://github.com/NoorulAhameddev"
+              href={USER_PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="p-5 rounded-lg border border-white/[0.08] bg-[#121110] hover:border-white/20 hover:bg-[#161513] transition-all flex items-center justify-between group block"
@@ -112,13 +113,13 @@ export function ContactSection() {
               </button>
             </div>
 
-            {/* Timezone Status Card */}
-            <div className="p-4 rounded-lg border border-white/[0.06] bg-[#0c0b09] font-mono text-xs text-[#8d8780]">
-              <div className="flex items-center gap-2 text-[#faf7f3] mb-1">
-                <span className="w-2 h-2 rounded-full bg-[#5a8f6e]"></span>
-                <span className="font-semibold uppercase">Operational Timezone</span>
+            {/* Location & Institution Status Card */}
+            <div className="p-4 rounded-lg border border-white/[0.06] bg-[#0c0b09] font-mono text-xs text-[#8d8780] space-y-1">
+              <div className="flex items-center gap-2 text-[#faf7f3]">
+                <MapPin className="w-3.5 h-3.5 text-[#5a8f6e]" />
+                <span className="font-semibold uppercase">{USER_PROFILE.location}</span>
               </div>
-              <p>Indian Standard Time (IST / UTC+5:30). High responsiveness across Americas and European working overlaps.</p>
+              <p>{USER_PROFILE.institution}, {USER_PROFILE.affiliation} &middot; B.Tech IT ({USER_PROFILE.graduationYear})</p>
             </div>
           </div>
 
@@ -126,20 +127,20 @@ export function ContactSection() {
           <div className="lg:col-span-7">
             <div className="p-6 sm:p-8 rounded-lg border border-white/[0.08] bg-[#121110]">
               <h3 className="text-base font-bold font-mono text-[#faf7f3] uppercase tracking-wide mb-2">
-                Send Direct Architectural Inquiry
+                Send Direct Message
               </h3>
               <p className="text-xs text-[#8d8780] font-sans mb-6">
-                Deliver project parameters, architectural questions, or contract scopes directly.
+                Get in touch for software projects, internship opportunities, or technical inquiries.
               </p>
 
               {formSubmitted ? (
                 <div className="p-6 rounded border border-[#5a8f6e]/30 bg-[#141d17] text-center space-y-2">
                   <Check className="w-8 h-8 text-[#5a8f6e] mx-auto" />
                   <div className="text-sm font-mono font-bold text-[#faf7f3]">
-                    Inquiry Parameter Captured
+                    Message Transmitted
                   </div>
                   <p className="text-xs font-mono text-[#c8c2bb]">
-                    Thank you. For immediate response, connect directly on LinkedIn or via email.
+                    Thank you. Connect on LinkedIn for direct networking.
                   </p>
                   <button
                     onClick={() => {
@@ -162,7 +163,7 @@ export function ContactSection() {
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Elena Rostova / Frontier Labs"
+                      placeholder="e.g. Recruiter / Project Lead"
                       className="w-full px-3.5 py-2.5 rounded border border-white/[0.08] bg-[#0c0b09] text-[#faf7f3] placeholder-[#4f4a45] focus:outline-none focus:border-[#c8965a]/50"
                     />
                   </div>
@@ -176,21 +177,21 @@ export function ContactSection() {
                       required
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      placeholder="e.g. elena@frontierlabs.ai"
+                      placeholder="e.g. contact@domain.com"
                       className="w-full px-3.5 py-2.5 rounded border border-white/[0.08] bg-[#0c0b09] text-[#faf7f3] placeholder-[#4f4a45] focus:outline-none focus:border-[#c8965a]/50"
                     />
                   </div>
 
                   <div>
                     <label className="block text-[#8d8780] uppercase tracking-wider mb-1.5">
-                      Inquiry Scope / System Goals
+                      Message / Project Details
                     </label>
                     <textarea
                       required
                       rows={4}
                       value={formData.inquiry}
                       onChange={(e) => setFormData({ ...formData, inquiry: e.target.value })}
-                      placeholder="Detail technical scope: AI agent runtime, token compression proxy, DirectX automation, or full-stack Next.js architecture..."
+                      placeholder="Detail your inquiry: internship offer, project collaboration, or technical question..."
                       className="w-full px-3.5 py-2.5 rounded border border-white/[0.08] bg-[#0c0b09] text-[#faf7f3] placeholder-[#4f4a45] focus:outline-none focus:border-[#c8965a]/50 leading-relaxed"
                     />
                   </div>
@@ -199,7 +200,7 @@ export function ContactSection() {
                     type="submit"
                     className="w-full py-3 rounded border border-[#c8965a] bg-[#c8965a] text-[#0a0906] font-bold text-xs uppercase tracking-wider hover:bg-[#d8a66a] transition-all flex items-center justify-center gap-2"
                   >
-                    <span>Transmit Message</span>
+                    <span>Send Message</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
                 </form>
@@ -211,4 +212,3 @@ export function ContactSection() {
     </section>
   );
 }
-

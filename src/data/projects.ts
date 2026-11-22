@@ -1,7 +1,7 @@
 export interface Project {
   id: string;
   title: string;
-  category: "Systems & AI Runtimes" | "Autonomous Agents" | "Full-Stack Web" | "Desktop & Hardware";
+  category: "Full-Stack Web" | "Systems & AI Runtimes" | "Autonomous Agents" | "Desktop & Hardware";
   tagline: string;
   description: string;
   metrics: { label: string; value: string }[];
@@ -12,7 +12,67 @@ export interface Project {
   status: "Production Ready" | "Verified" | "Active";
 }
 
+export interface UserProfile {
+  fullName: string;
+  displayName: string;
+  moniker: string;
+  headline: string;
+  degree: string;
+  institution: string;
+  affiliation: string;
+  graduationYear: string;
+  location: string;
+  timezone: string;
+  bio: string;
+  githubUrl: string;
+  linkedinUrl: string;
+}
+
+export const USER_PROFILE: UserProfile = {
+  fullName: "Noorul Ahamed Mohamed Abdul Rahuman",
+  displayName: "Noorul Ahamed",
+  moniker: "Zed",
+  headline: "Full-Stack Developer & AI Systems Builder",
+  degree: "B.Tech in Information Technology",
+  institution: "PSVPEC",
+  affiliation: "Anna University",
+  graduationYear: "2029",
+  location: "Tamil Nadu, India",
+  timezone: "IST (UTC+5:30)",
+  bio: "B.Tech Information Technology undergraduate at PSVPEC, Anna University (Class of 2029). A passionate full-stack developer and systems builder who goes far beyond conventional coursework—architecting autonomous multi-agent operating systems, AST token compression proxies, distributed full-stack web platforms, and municipal tracking infrastructure. Passionate about verifiable software engineering, automated testing, and building clean, high-performance software.",
+  githubUrl: "https://github.com/NoorulAhameddev",
+  linkedinUrl: "https://www.linkedin.com/in/noorulahamedm/"
+};
+
 export const PROJECTS: Project[] = [
+  {
+    id: "sih2026-sanitation-tracker",
+    title: "Sanitation Tracker",
+    category: "Full-Stack Web",
+    tagline: "Municipal civic sanitation management platform built for Smart India Hackathon (SIH).",
+    description: "Developed as a Smart India Hackathon (SIH) initiative, Sanitation Tracker is a full-stack civic infrastructure platform designed to coordinate municipal waste management, vehicle dispatch, and citizen sanitation reports. Built with a zero-native-compilation database layer utilizing Node.js native node:sqlite, eliminating fragile external C++ native build toolchain dependencies and ensuring robust, lightweight deployment.",
+    metrics: [
+      { label: "Initiative", value: "Smart India Hackathon" },
+      { label: "Database Driver", value: "Built-in node:sqlite" },
+      { label: "Native Compiles", value: "0 External C++ Addons" },
+      { label: "Test Status", value: "100% Passed" }
+    ],
+    stack: ["Node.js", "Express", "node:sqlite", "JavaScript", "Tailwind CSS"],
+    keyFeatures: [
+      "Zero-native-dependency SQLite storage using Node 22 built-in sqlite driver",
+      "Route dispatch and status tracking for municipal sanitation crews and vehicle fleets",
+      "Immutable audit log tracking resource allocations and disposal manifests",
+      "Policy-safe database migration verified against strict host execution boundaries"
+    ],
+    architectureSnippet: `[Citizen / Dispatch UI] -> (REST API) -> [Express Backend Service]
+                                                   |
+                                     [Native node:sqlite Driver]
+                                     (Zero C++ Native Compilation)
+                                                   |
+                                     [Sanitation Audit & Route DB]`,
+    githubUrl: "https://github.com/NoorulAhameddev",
+    status: "Verified"
+  },
   {
     id: "gravityclaw",
     title: "GravityClaw",
@@ -74,56 +134,6 @@ export const PROJECTS: Project[] = [
     status: "Verified"
   },
   {
-    id: "proxima",
-    title: "Proxima",
-    category: "Systems & AI Runtimes",
-    tagline: "Desktop multi-model AI harness with Electron GUI, high-speed WebSocket bridge, and unified SDK bindings.",
-    description: "Proxima provides a local developer desktop harness for running, comparing, and chaining multiple AI models with real-time streaming. Features an Electron desktop interface, an HTTP REST API and WebSocket bridge on port 5005, and dual JavaScript and Python SDKs backed by deterministic event loop lifecycle management.",
-    metrics: [
-      { label: "Integration Suites", value: "17 / 17 Passing" },
-      { label: "Tests Executed", value: "691 Passed" },
-      { label: "WebSocket Bridge", value: "Port 5005 (/ws)" },
-      { label: "SDK Support", value: "TypeScript / Python" }
-    ],
-    stack: ["Electron", "React", "Node.js CommonJS", "WebSocket (ws)", "Python SDK"],
-    keyFeatures: [
-      "Bi-directional WebSocket streaming on /ws for agent status and model completions",
-      "Event loop deterministic child process management preventing Node event starvation",
-      "Multi-provider model selector supporting local daemons, OpenAI, and Anthropic APIs",
-      "End-to-end integration test runner with automated environment capability detection"
-    ],
-    architectureSnippet: `[Electron Frontend] <-> [WebSocket Bridge :5005/ws] <-> [Proxima REST Core]
-                                                                  |
-                                                  +---------------+---------------+
-                                                  |                               |
-                                                  v                               v
-                                          [OpenCode Daemon]               [Python SDK Client]`,
-    githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Verified"
-  },
-  {
-    id: "computer-use-agent",
-    title: "computer-use-agent & cactus",
-    category: "Desktop & Hardware",
-    tagline: "DirectX GPU screen duplication (<5ms), Win32 raw inputs, Set-of-Marks visual grounding, and PyQt HUD.",
-    description: "A low-latency desktop automation runtime for Windows 11. Bypasses standard slow desktop capture methods by tapping directly into the DirectX Desktop Duplication API to achieve sub-5ms frame grabs, injects raw Win32 mouse and keyboard hardware inputs, and overlays an interactive visual Set-of-Marks grid with a PyQt translucent HUD.",
-    metrics: [
-      { label: "Frame Duplication", value: "<5ms Latency (DirectX)" },
-      { label: "Input Precision", value: "Win32 Raw Hardware" },
-      { label: "Visual Grounding", value: "Set-of-Marks Badges" },
-      { label: "HUD Interface", value: "PyQt Translucent Overlay" }
-    ],
-    stack: ["Python", "C++", "DirectX Desktop Duplication API", "Win32 API", "PyQt6"],
-    keyFeatures: [
-      "DirectX GPU surface duplication streaming raw frame buffers without CPU copy penalties",
-      "Hardware-level Win32 SendInput dispatch for pixel-perfect cursor movement and keystrokes",
-      "Set-of-Marks bounding badge injection for vision-language agent grounding",
-      "Anti-jitter motion filtering and visual verification feedback loop"
-    ],
-    githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Active"
-  },
-  {
     id: "aegis-ai",
     title: "Aegis-Ai",
     category: "Full-Stack Web",
@@ -141,6 +151,28 @@ export const PROJECTS: Project[] = [
       "Distributed job queue handling heavy RAG embeddings and video processing via BullMQ",
       "Normalized AES-256-GCM encryption with 32-byte key authentication for sensitive credentials",
       "Prompt injection filters protecting vector search and LLM context pipelines"
+    ],
+    githubUrl: "https://github.com/NoorulAhameddev",
+    status: "Verified"
+  },
+  {
+    id: "proxima",
+    title: "Proxima",
+    category: "Systems & AI Runtimes",
+    tagline: "Desktop multi-model AI harness with Electron GUI, high-speed WebSocket bridge, and unified SDK bindings.",
+    description: "Proxima provides a local developer desktop harness for running, comparing, and chaining multiple AI models with real-time streaming. Features an Electron desktop interface, an HTTP REST API and WebSocket bridge on port 5005, and dual JavaScript and Python SDKs backed by deterministic event loop lifecycle management.",
+    metrics: [
+      { label: "Integration Suites", value: "17 / 17 Passing" },
+      { label: "Tests Executed", value: "691 Passed" },
+      { label: "WebSocket Bridge", value: "Port 5005 (/ws)" },
+      { label: "SDK Support", value: "TypeScript / Python" }
+    ],
+    stack: ["Electron", "React", "Node.js CommonJS", "WebSocket (ws)", "Python SDK"],
+    keyFeatures: [
+      "Bi-directional WebSocket streaming on /ws for agent status and model completions",
+      "Event loop deterministic child process management preventing Node event starvation",
+      "Multi-provider model selector supporting local daemons, OpenAI, and Anthropic APIs",
+      "End-to-end integration test runner with automated environment capability detection"
     ],
     githubUrl: "https://github.com/NoorulAhameddev",
     status: "Verified"
@@ -168,6 +200,28 @@ export const PROJECTS: Project[] = [
     status: "Verified"
   },
   {
+    id: "computer-use-agent",
+    title: "computer-use-agent & cactus",
+    category: "Desktop & Hardware",
+    tagline: "DirectX GPU screen duplication (<5ms), Win32 raw inputs, Set-of-Marks visual grounding, and PyQt HUD.",
+    description: "A low-latency desktop automation runtime for Windows 11. Bypasses standard slow desktop capture methods by tapping directly into the DirectX Desktop Duplication API to achieve sub-5ms frame grabs, injects raw Win32 mouse and keyboard hardware inputs, and overlays an interactive visual Set-of-Marks grid with a PyQt translucent HUD.",
+    metrics: [
+      { label: "Frame Duplication", value: "<5ms Latency (DirectX)" },
+      { label: "Input Precision", value: "Win32 Raw Hardware" },
+      { label: "Visual Grounding", value: "Set-of-Marks Badges" },
+      { label: "HUD Interface", value: "PyQt Translucent Overlay" }
+    ],
+    stack: ["Python", "C++", "DirectX Desktop Duplication API", "Win32 API", "PyQt6"],
+    keyFeatures: [
+      "DirectX GPU surface duplication streaming raw frame buffers without CPU copy penalties",
+      "Hardware-level Win32 SendInput dispatch for pixel-perfect cursor movement and keystrokes",
+      "Set-of-Marks bounding badge injection for vision-language agent grounding",
+      "Anti-jitter motion filtering and visual verification feedback loop"
+    ],
+    githubUrl: "https://github.com/NoorulAhameddev",
+    status: "Active"
+  },
+  {
     id: "ferric",
     title: "Ferric",
     category: "Systems & AI Runtimes",
@@ -188,37 +242,14 @@ export const PROJECTS: Project[] = [
     ],
     githubUrl: "https://github.com/NoorulAhameddev",
     status: "Active"
-  },
-  {
-    id: "sih2026-sanitation-tracker",
-    title: "Sanitation Tracker",
-    category: "Full-Stack Web",
-    tagline: "Municipal infrastructure tracker migrated to policy-safe built-in node:sqlite driver.",
-    description: "A civic resource management platform built for municipal sanitation coordination. Features a zero-native-compilation database layer utilizing Node.js native `node:sqlite`, eliminating external C++ compilation dependencies and ensuring seamless execution across restrictive enterprise environments.",
-    metrics: [
-      { label: "Database Driver", value: "Built-in node:sqlite" },
-      { label: "Native Compiles", value: "0 External C++ Addons" },
-      { label: "Architecture", value: "Node.js + Tailwind CSS" },
-      { label: "Test Status", value: "100% Passed" }
-    ],
-    stack: ["Node.js", "Express", "node:sqlite", "Tailwind CSS", "JavaScript"],
-    keyFeatures: [
-      "Complete elimination of native binary dependency vulnerabilities via Node 22 built-in sqlite",
-      "Role-based dispatch and route tracking for municipal sanitation trucks and crews",
-      "Immutable audit log tracking resource allocations and disposal manifests",
-      "Ultra-lightweight footprint deployable to constrained embedded or cloud edge hosts"
-    ],
-    githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Verified"
   }
 ];
 
 export const SYSTEM_METRICS = [
-  { label: "Active Repositories", value: "15" },
-  { label: "Automated Tests Verified", value: "2,700+" },
-  { label: "Token Savings Ratio", value: "42%" },
-  { label: "DirectX GPU Duplication", value: "<5ms" },
-  { label: "TypeScript Compilation", value: "0 Errors" },
-  { label: "Design Philosophy", value: "Zero-Slop Minimalist" }
+  { label: "Undergraduate Degree", value: "B.Tech IT" },
+  { label: "Affiliation", value: "Anna University" },
+  { label: "Target Graduation", value: "Class of 2029" },
+  { label: "Verified Repositories", value: "15 Hubs" },
+  { label: "Automated Tests", value: "2,700+ Pass" },
+  { label: "Hackathon Track", value: "SIH Tracker" }
 ];
-

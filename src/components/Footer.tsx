@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Terminal, Shield, ArrowUp } from "lucide-react";
+import { USER_PROFILE } from "@/data/projects";
 
 export function Footer() {
   const scrollToTop = () => {
@@ -15,18 +16,21 @@ export function Footer() {
           {/* Identity & Colophon */}
           <div>
             <div className="flex items-center gap-2 text-[#faf7f3] font-bold text-sm tracking-wider uppercase mb-1">
-              <span>Noorul Ahamed</span>
+              <span>{USER_PROFILE.displayName} ({USER_PROFILE.moniker})</span>
               <span className="text-[#c8965a]">&middot;</span>
-              <span className="text-xs font-normal text-[#8d8780]">AI Systems Architect</span>
+              <span className="text-xs font-normal text-[#8d8780]">{USER_PROFILE.headline}</span>
             </div>
-            <p className="text-[11px] text-[#6b6560] max-w-md">
-              Constructed strictly according to Anti-Slop Studio design principles.
-              Zero generic AI templates, zero purple gradients, strictly zero emojis.
+            <p className="text-[11px] text-[#6b6560] max-w-lg">
+              {USER_PROFILE.fullName} &middot; {USER_PROFILE.institution}, {USER_PROFILE.affiliation} &middot; {USER_PROFILE.location}.
+              Constructed strictly according to Anti-Slop Studio design principles with zero emojis.
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="flex flex-wrap items-center gap-6 text-[11px] uppercase tracking-wider text-[#c8c2bb]">
+            <a href="#about" className="hover:text-[#faf7f3] transition-colors">
+              Education
+            </a>
             <a href="#projects" className="hover:text-[#faf7f3] transition-colors">
               Projects
             </a>
@@ -34,10 +38,10 @@ export function Footer() {
               IPC Terminal
             </a>
             <a href="#systems" className="hover:text-[#faf7f3] transition-colors">
-              Architecture Matrix
+              Skills Matrix
             </a>
             <a
-              href="https://www.linkedin.com/in/noorulahamedm/"
+              href={USER_PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#c8965a] transition-colors"
@@ -45,7 +49,7 @@ export function Footer() {
               LinkedIn
             </a>
             <a
-              href="https://github.com/NoorulAhameddev"
+              href={USER_PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-[#faf7f3] transition-colors"
@@ -65,15 +69,14 @@ export function Footer() {
         {/* Sub-footer colophon */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#6b6560]">
           <div>
-            &copy; 2026 Noorul Ahamed. All rights reserved. Hub: D:\Projects.
+            &copy; 2026 {USER_PROFILE.fullName}. All rights reserved. Hub: D:\Projects.
           </div>
           <div className="flex items-center gap-2">
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#5a8f6e]"></span>
-            <span>Next.js 16 &middot; React 19 &middot; Tailwind CSS &middot; 100% Verified Tests</span>
+            <span>Next.js 16 &middot; React 19 &middot; Tailwind CSS &middot; 2,700+ Verified Tests</span>
           </div>
         </div>
       </div>
     </footer>
   );
 }
-

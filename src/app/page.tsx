@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
+import { AboutSection } from "@/components/AboutSection";
 import { InteractiveTerminal } from "@/components/InteractiveTerminal";
 import { ProjectCard } from "@/components/ProjectCard";
 import { CaseStudyModal } from "@/components/CaseStudyModal";
@@ -10,7 +11,7 @@ import { SystemsMatrix } from "@/components/SystemsMatrix";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { PROJECTS, Project } from "@/data/projects";
-import { Layers, Filter } from "lucide-react";
+import { Layers } from "lucide-react";
 
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -18,9 +19,9 @@ export default function Home() {
 
   const categories = [
     "All",
+    "Full-Stack Web",
     "Systems & AI Runtimes",
     "Autonomous Agents",
-    "Full-Stack Web",
     "Desktop & Hardware"
   ];
 
@@ -34,6 +35,8 @@ export default function Home() {
       
       <Hero />
 
+      <AboutSection />
+
       <InteractiveTerminal />
 
       {/* Featured Projects Section */}
@@ -43,13 +46,13 @@ export default function Home() {
             <div>
               <div className="flex items-center gap-2 font-mono text-xs text-[#c8965a] uppercase tracking-widest mb-2">
                 <Layers className="w-4 h-4" />
-                <span>Production Portfolio</span>
+                <span>Verified Codebases</span>
               </div>
               <h2 className="text-3xl font-extrabold text-[#faf7f3] font-mono uppercase tracking-tight">
-                Featured Systems & Applications
+                Featured Projects & Systems
               </h2>
               <p className="mt-2 text-sm text-[#8d8780] font-mono">
-                Verified repositories operating across D:\Projects with 100% test reliability.
+                Real software implementations operating across D:\Projects with 100% test reliability.
               </p>
             </div>
 
@@ -98,4 +101,3 @@ export default function Home() {
     </main>
   );
 }
-
