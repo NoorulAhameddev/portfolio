@@ -81,8 +81,8 @@ export function AboutSection() {
                 Verifiable Code & Zero Slop
               </div>
               <p className="text-xs text-[#c8c2bb] font-sans leading-relaxed mb-4">
-                Committed to empirical verification over blind confidence. Every codebase is tested end-to-end 
-                (over 2,700 passing tests maintained across 15 projects). Rejects generic AI templates and unprincipled designs 
+                Committed to empirical verification over blind confidence. Every codebase is tested end-to-end
+                (over 2,700 passing tests maintained across 15 projects). Rejects generic AI templates and unprincipled designs
                 in favor of high-contrast, intentional, and high-performance software.
               </p>
             </div>
@@ -96,3 +96,4 @@ export function AboutSection() {
     </section>
   );
 }
+

@@ -9,7 +9,7 @@ export function ContactSection() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: "", email: "", inquiry: "" });
 
-  const emailAddress = "279773907+NoorulAhameddev@users.noreply.github.com";
+  const emailAddress = USER_PROFILE.email;
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(emailAddress);

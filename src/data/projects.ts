@@ -17,6 +17,7 @@ export interface UserProfile {
   displayName: string;
   moniker: string;
   headline: string;
+  email: string;
   degree: string;
   institution: string;
   affiliation: string;
@@ -33,6 +34,7 @@ export const USER_PROFILE: UserProfile = {
   displayName: "Noorul Ahamed",
   moniker: "Zed",
   headline: "Full-Stack Developer & AI Systems Builder",
+  email: "noorulahamed07@gmail.com",
   degree: "B.Tech in Information Technology",
   institution: "PSVPEC",
   affiliation: "Anna University",

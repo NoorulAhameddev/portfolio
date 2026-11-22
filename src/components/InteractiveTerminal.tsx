@@ -124,13 +124,14 @@ Total: 2,723 tests executed | 0 failures | 100% Reliability`,
 
       case "cat bio":
         newHistory.push({
-          output: `NOORUL AHAMED
-Title: Senior AI Systems & Autonomous Agent Architect
-Email: 279773907+NoorulAhameddev@users.noreply.github.com
+          output: `NOORUL AHAMED (ZED)
+Headline: Full-Stack Developer & AI Systems Builder
+Education: B.Tech Information Technology, PSVPEC, Anna University (2029)
+Email: noorulahamed07@gmail.com
 LinkedIn: https://www.linkedin.com/in/noorulahamedm/
 GitHub: https://github.com/NoorulAhameddev
-Location: IST (UTC+5:30)
-Core Focus: Autonomous agent runtimes, token compression proxies, low-level desktop automation, and Next.js full-stack infrastructure.`,
+Location: Tamil Nadu, India (IST / UTC+5:30)
+Core Focus: Full-stack web platforms (Next.js, Node.js), autonomous agent OSs, and low-level systems runtimes.`,
           type: "accent"
         });
         break;
