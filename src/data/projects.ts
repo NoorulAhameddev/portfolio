@@ -1,7 +1,7 @@
 export interface Project {
   id: string;
   title: string;
-  category: "Full-Stack Web" | "Systems & AI Runtimes" | "Autonomous Agents" | "Desktop & Hardware";
+  category: "Full-Stack Web" | "Systems & Runtimes" | "Developer Tools";
   tagline: string;
   description: string;
   metrics: { label: string; value: string }[];
@@ -9,7 +9,7 @@ export interface Project {
   keyFeatures: string[];
   architectureSnippet?: string;
   githubUrl?: string;
-  status: "Production Ready" | "Verified" | "Active";
+  status: "Project" | "Active";
 }
 
 export interface UserProfile {
@@ -33,7 +33,7 @@ export const USER_PROFILE: UserProfile = {
   fullName: "Noorul Ahamed Mohamed Abdul Rahuman",
   displayName: "Noorul Ahamed",
   moniker: "Zed",
-  headline: "Full-Stack Developer & AI Systems Builder",
+  headline: "Full-Stack Developer",
   email: "noorulahamed07@gmail.com",
   degree: "B.Tech in Information Technology",
   institution: "PSVPEC",
@@ -41,7 +41,7 @@ export const USER_PROFILE: UserProfile = {
   graduationYear: "2029",
   location: "Tamil Nadu, India",
   timezone: "IST (UTC+5:30)",
-  bio: "B.Tech Information Technology undergraduate at PSVPEC, Anna University (Class of 2029). A passionate full-stack developer and systems builder who goes far beyond conventional coursework—architecting autonomous multi-agent operating systems, AST token compression proxies, distributed full-stack web platforms, and municipal tracking infrastructure. Passionate about verifiable software engineering, automated testing, and building clean, high-performance software.",
+  bio: "B.Tech Information Technology student at PSVPEC, Anna University (Class of 2029). Building full-stack web applications, backend services, and developer tools using Next.js, React, Node.js, TypeScript, and SQLite.",
   githubUrl: "https://github.com/NoorulAhameddev",
   linkedinUrl: "https://www.linkedin.com/in/noorulahamedm/"
 };
@@ -51,207 +51,189 @@ export const PROJECTS: Project[] = [
     id: "sih2026-sanitation-tracker",
     title: "Sanitation Tracker",
     category: "Full-Stack Web",
-    tagline: "Municipal civic sanitation management platform built for Smart India Hackathon (SIH).",
-    description: "Developed as a Smart India Hackathon (SIH) initiative, Sanitation Tracker is a full-stack civic infrastructure platform designed to coordinate municipal waste management, vehicle dispatch, and citizen sanitation reports. Built with a zero-native-compilation database layer utilizing Node.js native node:sqlite, eliminating fragile external C++ native build toolchain dependencies and ensuring robust, lightweight deployment.",
+    tagline: "Municipal sanitation coordination application built for Smart India Hackathon (SIH).",
+    description: "Developed as a Smart India Hackathon (SIH) project. A web platform to help manage municipal sanitation tasks, route logs, and status updates. Uses Node.js with the built-in node:sqlite driver for data storage without external C++ compilation requirements.",
     metrics: [
-      { label: "Initiative", value: "Smart India Hackathon" },
-      { label: "Database Driver", value: "Built-in node:sqlite" },
-      { label: "Native Compiles", value: "0 External C++ Addons" },
-      { label: "Test Status", value: "100% Passed" }
+      { label: "Event", value: "Smart India Hackathon" },
+      { label: "Database", value: "Node.js node:sqlite" },
+      { label: "Frontend", value: "Tailwind CSS" },
+      { label: "Backend", value: "Express REST API" }
     ],
     stack: ["Node.js", "Express", "node:sqlite", "JavaScript", "Tailwind CSS"],
     keyFeatures: [
-      "Zero-native-dependency SQLite storage using Node 22 built-in sqlite driver",
-      "Route dispatch and status tracking for municipal sanitation crews and vehicle fleets",
-      "Immutable audit log tracking resource allocations and disposal manifests",
-      "Policy-safe database migration verified against strict host execution boundaries"
+      "Municipal task dispatch and route tracking interface",
+      "Built-in Node 22 SQLite database without external dependencies",
+      "Role-based status updates for sanitation crews",
+      "REST endpoints for reporting and log inspection"
     ],
-    architectureSnippet: `[Citizen / Dispatch UI] -> (REST API) -> [Express Backend Service]
-                                                   |
-                                     [Native node:sqlite Driver]
-                                     (Zero C++ Native Compilation)
-                                                   |
-                                     [Sanitation Audit & Route DB]`,
+    architectureSnippet: `[Frontend UI] -> (REST API) -> [Express Server] -> [node:sqlite Database]`,
     githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Verified"
+    status: "Project"
   },
   {
     id: "gravityclaw",
     title: "GravityClaw",
-    category: "Autonomous Agents",
-    tagline: "Autonomous personal AI agent OS with transactional mailbox IPC, monotonic session fencing, and WRAI.TH memory.",
-    description: "GravityClaw is an autonomous personal AI agent operating system engineered to execute multi-step background tasks with guaranteed state consistency. It features a transactional SQLite mailbox using monotonic session fencing to eliminate queue race conditions, WRAI.TH multi-factor context scoring with contradiction deprecation to prevent memory drift, and RuFlo threat sentinels to mitigate prompt injection and exfiltration attacks.",
+    category: "Systems & Runtimes",
+    tagline: "Background task executor and memory manager with SQLite queue and session fencing.",
+    description: "A personal background task runner built with TypeScript and Node.js. Uses SQLite for persistent task queues, session fencing to manage task ordering, and a scoring function to retrieve relevant context from past runs.",
     metrics: [
-      { label: "Test Suites", value: "85 / 85 Passing" },
-      { label: "Unit & Integration Tests", value: "1,286 Passed" },
-      { label: "Concurrency Control", value: "Monotonic Fencing" },
-      { label: "Threat Sentinel", value: "RuFlo Regex + Heuristics" }
+      { label: "Test Suites", value: "85 Passing" },
+      { label: "Tests Passed", value: "1,286" },
+      { label: "Storage", value: "SQLite Queue" },
+      { label: "Language", value: "TypeScript" }
     ],
-    stack: ["TypeScript", "Node.js", "SQLite", "better-sqlite3", "node:sqlite", "Vector Search"],
+    stack: ["TypeScript", "Node.js", "SQLite", "better-sqlite3", "node:sqlite"],
     keyFeatures: [
-      "NanoClaw SQLite transactional mailbox with atomic message claiming",
-      "Monotonic session fencing tokens preventing out-of-order execution",
-      "WRAI.TH multi-factor context retrieval scoring formula with contradiction penalization",
-      "RuFlo threat sentinels scanning inbound prompts and outbound tool payloads"
+      "SQLite-backed task queue with atomic transactions",
+      "Monotonic session tokens to keep task order consistent",
+      "Context retrieval scoring for stored memory notes",
+      "Automated test coverage across queue and memory modules"
     ],
-    architectureSnippet: `[Task Producer] -> (BEGIN IMMEDIATE) -> [NanoClaw Mailbox Queue]
-                                          |
-                                          v (Fencing Token Check)
-[Worker Subagent] <- [Active Lock Granted] <- [Monotonic Session Barrier]
-         |
-         v
-[WRAI.TH Context Scorer] -> [Vector Memory + Deprecation Ledger]`,
+    architectureSnippet: `[Task Producer] -> [SQLite Mailbox Queue] -> [Task Worker] -> [Memory Store]`,
     githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Verified"
+    status: "Active"
   },
   {
     id: "free-ai-gateway",
     title: "free-ai-gateway",
-    category: "Systems & AI Runtimes",
-    tagline: "OpenAI-compatible reverse proxy with RTK token compression (42% savings) and multi-tier zero-auth failover.",
-    description: "A local reverse proxy designed to sit in front of developer coding agents (Claude Code CLI, Ferric, and local agent swarms). Implements RTK (Redundant Token Reduction) compression by analyzing prompt AST frequency to strip repetitive boilerplate, while orchestrating three-tier failover across local frontier daemons, cloud proxies, and offline GGUF servers.",
+    category: "Developer Tools",
+    tagline: "Local reverse proxy for coding tools with token compression and multi-provider failover.",
+    description: "A local HTTP proxy running on port 4097 that implements an OpenAI-compatible API. Helps developer tools reduce redundant context tokens and routes requests across local and cloud providers with fallback handling.",
     metrics: [
+      { label: "Port", value: "4097 (REST /v1)" },
       { label: "Token Savings", value: "Up to 42%" },
-      { label: "Local Port", value: "4097 (REST /v1)" },
-      { label: "Routing Tiers", value: "3-Tier Automatic" },
-      { label: "Auth Mode", value: "Zero-Auth Developer Fallback" }
+      { label: "Fallbacks", value: "3-Tier Routing" },
+      { label: "Protocol", value: "OpenAI v1" }
     ],
-    stack: ["Node.js", "Express", "RTK Token Engine", "AST Frequency Parser", "HTTP Proxy"],
+    stack: ["Node.js", "Express", "HTTP Proxy", "JavaScript"],
     keyFeatures: [
-      "Sliding-window token cache reducing repetitive developer prompt overhead",
-      "Tier 1 OpenCode frontier model routing (DeepSeek V3, Kimi K1.5)",
-      "Tier 2 Kilo AI API cloud fallback and Tier 3 local LM Studio GGUF offline failover",
-      "Live telemetry metrics tracking compressed tokens, savings ratio, and request latency"
+      "Redundant token deduplication for repeated prompts",
+      "Fallback routing across local daemons and cloud endpoints",
+      "OpenAI-compatible /v1/chat/completions endpoint",
+      "Simple token usage logging"
     ],
-    architectureSnippet: `[Claude Code CLI] -> (HTTP :4097) -> [free-ai-gateway]
-                                             |
-                                  [RTK Compression Engine]
-                                  (Sliding Window Deduplication)
-                                             |
-                         +-------------------+-------------------+
-                         |                   |                   |
-                         v                   v                   v
-                 [Tier 1: OpenCode]   [Tier 2: Kilo AI]   [Tier 3: LM Studio]`,
+    architectureSnippet: `[Coding CLI] -> (HTTP :4097) -> [free-ai-gateway] -> [Upstream Provider]`,
     githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Verified"
+    status: "Active"
   },
   {
     id: "aegis-ai",
     title: "Aegis-Ai",
     category: "Full-Stack Web",
-    tagline: "Enterprise multimodal AI platform on Next.js 16, React 19, Prisma ORM, BullMQ, and Redis semantic cache.",
-    description: "Enterprise-grade multimodal artificial intelligence platform architected as a high-performance monorepo. Employs Next.js 16 App Router and React 19, backed by BullMQ background distributed worker queues, Redis semantic caching, AES-256-GCM authenticated secret encryption, and runtime prompt injection sentinels.",
+    tagline: "Full-stack application built with Next.js 16, React 19, Prisma ORM, and BullMQ.",
+    description: "A web platform built with Next.js 16 App Router, React 19, and Prisma ORM. Uses BullMQ and Redis to process background tasks and caches responses for faster repeat lookups.",
     metrics: [
-      { label: "Test Suites", value: "27 / 27 Passing" },
-      { label: "Tests Executed", value: "406 Passed" },
-      { label: "TypeScript Validation", value: "0 Compiler Errors" },
-      { label: "Security Encryption", value: "AES-256-GCM 32-Byte" }
+      { label: "Frontend", value: "Next.js 16 / React 19" },
+      { label: "ORM", value: "Prisma (PostgreSQL)" },
+      { label: "Queue", value: "BullMQ / Redis" },
+      { label: "Tests Passed", value: "406 (27 Suites)" }
     ],
     stack: ["Next.js 16", "React 19", "TypeScript", "Prisma ORM", "PostgreSQL", "BullMQ", "Redis"],
     keyFeatures: [
-      "Monorepo architecture with clean boundaries across web client, server, and workers",
-      "Distributed job queue handling heavy RAG embeddings and video processing via BullMQ",
-      "Normalized AES-256-GCM encryption with 32-byte key authentication for sensitive credentials",
-      "Prompt injection filters protecting vector search and LLM context pipelines"
+      "App Router pages and API routes with TypeScript",
+      "Background worker queues with Redis and BullMQ",
+      "Prisma ORM database schema and migrations",
+      "Full unit test suite using Vitest"
     ],
     githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Verified"
+    status: "Project"
   },
   {
     id: "proxima",
     title: "Proxima",
-    category: "Systems & AI Runtimes",
-    tagline: "Desktop multi-model AI harness with Electron GUI, high-speed WebSocket bridge, and unified SDK bindings.",
-    description: "Proxima provides a local developer desktop harness for running, comparing, and chaining multiple AI models with real-time streaming. Features an Electron desktop interface, an HTTP REST API and WebSocket bridge on port 5005, and dual JavaScript and Python SDKs backed by deterministic event loop lifecycle management.",
+    category: "Developer Tools",
+    tagline: "Desktop model testing harness with Electron interface and WebSocket bridge.",
+    description: "A desktop application that provides a local testing interface for running and comparing model completions. Features an Electron UI, a local HTTP/WebSocket bridge on port 5005, and client libraries in JavaScript and Python.",
     metrics: [
-      { label: "Integration Suites", value: "17 / 17 Passing" },
-      { label: "Tests Executed", value: "691 Passed" },
-      { label: "WebSocket Bridge", value: "Port 5005 (/ws)" },
-      { label: "SDK Support", value: "TypeScript / Python" }
+      { label: "App Shell", value: "Electron + React" },
+      { label: "Bridge", value: "Port 5005 (WebSocket)" },
+      { label: "SDKs", value: "JavaScript & Python" },
+      { label: "Tests Passed", value: "691 (17 Suites)" }
     ],
-    stack: ["Electron", "React", "Node.js CommonJS", "WebSocket (ws)", "Python SDK"],
+    stack: ["Electron", "React", "Node.js", "WebSocket", "Python"],
     keyFeatures: [
-      "Bi-directional WebSocket streaming on /ws for agent status and model completions",
-      "Event loop deterministic child process management preventing Node event starvation",
-      "Multi-provider model selector supporting local daemons, OpenAI, and Anthropic APIs",
-      "End-to-end integration test runner with automated environment capability detection"
+      "WebSocket streaming on /ws for live response data",
+      "Provider switching between local models and APIs",
+      "Managed child processes for background helpers",
+      "Integration tests with mock servers"
     ],
+    architectureSnippet: `[Electron UI] <-> [WebSocket Bridge :5005] <-> [Model Providers]`,
     githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Verified"
+    status: "Project"
   },
   {
     id: "anti-slop-studio",
     title: "anti-slop-studio",
-    category: "Full-Stack Web",
-    tagline: "Heuristic frontend design auditor evaluating React code against strict anti-generic architectural rules.",
-    description: "An automated design system and AST code auditor built with React 19 and Vite. Analyzes frontend codebases to detect and eliminate generic AI design patterns ('slop'), enforcing crisp typography scales, restrained color palettes, high-contrast layouts, and zero-emoji compliance across generated components.",
+    category: "Developer Tools",
+    tagline: "Code audit tool checking React components for clean layouts and design consistency.",
+    description: "A tool built with React 19 and Vite that analyzes code files to flag repetitive template patterns, inconsistent spacing, and excessive decorative elements, encouraging cleaner visual structure.",
     metrics: [
-      { label: "Audit Rules", value: "5 Redline Anti-Slop Rules" },
-      { label: "Emoji Policy", value: "Strictly Zero Emojis" },
-      { label: "AST Engine", value: "PostCSS + TypeScript Parser" },
-      { label: "Export Support", value: "Markdown & JSON Reports" }
+      { label: "Framework", value: "React 19 + Vite" },
+      { label: "Parser", value: "PostCSS + AST" },
+      { label: "Rules", value: "5 Layout Checks" },
+      { label: "Export", value: "Markdown Reports" }
     ],
-    stack: ["React 19", "Vite", "TypeScript", "Tailwind CSS", "PostCSS AST"],
+    stack: ["React 19", "Vite", "TypeScript", "Tailwind CSS"],
     keyFeatures: [
-      "Deterministic redline checks targeting excessive pill badges, harsh drop shadows, and unprincipled spacing",
-      "Zero-emoji UI token normalization across design tokens and component catalogs",
-      "Instant visual scorecards highlighting template debt and layout slop",
-      "Exportable markdown audit reports for direct inclusion in CI/CD pipelines"
+      "Scans CSS and JSX for common template clutter",
+      "Flags unconstrained margin and padding scales",
+      "Outputs clean markdown summary reports",
+      "Built with zero-emoji UI standards"
     ],
     githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Verified"
+    status: "Project"
   },
   {
     id: "computer-use-agent",
     title: "computer-use-agent & cactus",
-    category: "Desktop & Hardware",
-    tagline: "DirectX GPU screen duplication (<5ms), Win32 raw inputs, Set-of-Marks visual grounding, and PyQt HUD.",
-    description: "A low-latency desktop automation runtime for Windows 11. Bypasses standard slow desktop capture methods by tapping directly into the DirectX Desktop Duplication API to achieve sub-5ms frame grabs, injects raw Win32 mouse and keyboard hardware inputs, and overlays an interactive visual Set-of-Marks grid with a PyQt translucent HUD.",
+    category: "Systems & Runtimes",
+    tagline: "Screen capture and input automation utilities for Windows 11.",
+    description: "Desktop automation scripts using DirectX Desktop Duplication API for fast frame capture on Windows 11, paired with Win32 input calls and a PyQt HUD for visual feedback.",
     metrics: [
-      { label: "Frame Duplication", value: "<5ms Latency (DirectX)" },
-      { label: "Input Precision", value: "Win32 Raw Hardware" },
-      { label: "Visual Grounding", value: "Set-of-Marks Badges" },
-      { label: "HUD Interface", value: "PyQt Translucent Overlay" }
+      { label: "Capture", value: "DirectX Desktop Duplication" },
+      { label: "Inputs", value: "Win32 SendInput" },
+      { label: "Overlay", value: "PyQt6 HUD" },
+      { label: "OS", value: "Windows 11" }
     ],
-    stack: ["Python", "C++", "DirectX Desktop Duplication API", "Win32 API", "PyQt6"],
+    stack: ["Python", "C++", "DirectX API", "Win32 API", "PyQt6"],
     keyFeatures: [
-      "DirectX GPU surface duplication streaming raw frame buffers without CPU copy penalties",
-      "Hardware-level Win32 SendInput dispatch for pixel-perfect cursor movement and keystrokes",
-      "Set-of-Marks bounding badge injection for vision-language agent grounding",
-      "Anti-jitter motion filtering and visual verification feedback loop"
+      "Fast screen capture via DirectX duplication API",
+      "Mouse and keyboard automation with Win32 SendInput",
+      "On-screen badge overlay using PyQt6",
+      "Target coordinate calculation"
     ],
     githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Active"
+    status: "Project"
   },
   {
     id: "ferric",
     title: "Ferric",
-    category: "Systems & AI Runtimes",
-    tagline: "Systems-level Rust coding agent built on Tokio async runtimes with a responsive Ratatui terminal TUI.",
-    description: "A high-performance terminal coding agent written in Rust. Utilizes Tokio for asynchronous I/O and streaming model responses, paired with a Ratatui terminal interface to deliver a distraction-free, low-latency development environment directly in the developer's console.",
+    category: "Systems & Runtimes",
+    tagline: "Terminal client written in Rust using Tokio async runtime and Ratatui TUI.",
+    description: "A command-line terminal client built in Rust. Uses Tokio for asynchronous I/O and Ratatui for rendering a multi-pane interface inside the terminal.",
     metrics: [
-      { label: "Language", value: "Rust 2021 Edition" },
-      { label: "Async Runtime", value: "Tokio" },
-      { label: "TUI Interface", value: "Ratatui" },
-      { label: "Architecture", value: "Multi-Crate Cargo Workspace" }
+      { label: "Language", value: "Rust 2021" },
+      { label: "Async", value: "Tokio" },
+      { label: "Interface", value: "Ratatui TUI" },
+      { label: "Build", value: "Cargo Workspace" }
     ],
-    stack: ["Rust", "Tokio", "Ratatui", "Cargo", "Claude API"],
+    stack: ["Rust", "Tokio", "Ratatui", "Cargo"],
     keyFeatures: [
-      "Non-blocking async streaming parser for rapid token rendering in the terminal",
-      "Custom multi-pane Ratatui layout with diff inspector, history pane, and command prompt",
-      "Cargo workspace isolation separating core engine, client protocols, and TUI widgets",
-      "Direct integration with local free-ai-gateway proxy"
+      "Async network streaming with Tokio",
+      "Terminal layout with prompt, history, and log panes",
+      "Modular multi-crate Cargo workspace structure",
+      "Fast native binary compilation"
     ],
     githubUrl: "https://github.com/NoorulAhameddev",
-    status: "Active"
+    status: "Project"
   }
 ];
 
 export const SYSTEM_METRICS = [
-  { label: "Undergraduate Degree", value: "B.Tech IT" },
-  { label: "Affiliation", value: "Anna University" },
-  { label: "Target Graduation", value: "Class of 2029" },
-  { label: "Verified Repositories", value: "15 Hubs" },
-  { label: "Automated Tests", value: "2,700+ Pass" },
-  { label: "Hackathon Track", value: "SIH Tracker" }
+  { label: "Degree", value: "B.Tech IT" },
+  { label: "Institution", value: "PSVPEC" },
+  { label: "University", value: "Anna Univ" },
+  { label: "Graduation", value: "2029" },
+  { label: "Location", value: "Tamil Nadu" },
+  { label: "Projects", value: "8 Repos" }
 ];

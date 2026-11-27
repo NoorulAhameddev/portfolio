@@ -24,18 +24,14 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 border-b border-white/[0.08] bg-[#0c0b09]">
+    <section id="contact" className="py-16 border-b border-white/[0.08] bg-[#0c0b09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-12">
-          <div className="flex items-center gap-2 font-mono text-xs text-[#c8965a] uppercase tracking-widest mb-2">
-            <Globe className="w-4 h-4" />
-            <span>Direct Channel</span>
-          </div>
-          <h2 className="text-3xl font-extrabold text-[#faf7f3] font-mono uppercase tracking-tight">
-            Initiate Contact
+        <div className="mb-10">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#faf7f3] font-mono uppercase tracking-tight">
+            Contact
           </h2>
-          <p className="mt-2 text-sm text-[#8d8780] font-mono">
-            Open for internships, junior full-stack developer opportunities, and technical collaborations.
+          <p className="mt-1 text-sm text-[#8d8780] font-mono">
+            Feel free to reach out for internship opportunities, project collaborations, or general questions.
           </p>
         </div>
 

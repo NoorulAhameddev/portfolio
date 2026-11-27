@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { Terminal as TerminalIcon, Play, RotateCcw, Check, Copy } from "lucide-react";
+import { USER_PROFILE } from "@/data/projects";
 
 interface LogEntry {
   command?: string;
@@ -10,12 +11,12 @@ interface LogEntry {
 }
 
 const PRESET_COMMANDS = [
-  { label: "Ping Gateway (RTK Test)", cmd: "ping gateway" },
-  { label: "Inspect GravityClaw IPC", cmd: "inspect gravityclaw" },
-  { label: "Inspect Proxima Bridge", cmd: "inspect proxima" },
-  { label: "DirectX GPU Duplication", cmd: "inspect directx" },
-  { label: "Verify All 15 Repos", cmd: "verify tests" },
-  { label: "Architect Bio", cmd: "cat bio" }
+  { label: "Token Filter (Gateway)", cmd: "ping gateway" },
+  { label: "Task Queue (GravityClaw)", cmd: "inspect gravityclaw" },
+  { label: "Desktop Bridge (Proxima)", cmd: "inspect proxima" },
+  { label: "Screen Capture (DirectX)", cmd: "inspect directx" },
+  { label: "Test Summary", cmd: "verify tests" },
+  { label: "About Me", cmd: "cat bio" }
 ];
 
 export function InteractiveTerminal() {
@@ -23,11 +24,11 @@ export function InteractiveTerminal() {
   const [copied, setCopied] = useState(false);
   const [history, setHistory] = useState<LogEntry[]>([
     {
-      output: "Noorul Ahamed Systems IPC Terminal v2.4.0 [x86_64-win32-tokio]",
+      output: "Project CLI Inspector v1.0",
       type: "accent"
     },
     {
-      output: "Type 'help' or click any preset inspection below to run simulated runtime verification.",
+      output: "Click any button below or type 'help' to run simulated project checks.",
       type: "info"
     }
   ]);
@@ -47,13 +48,13 @@ export function InteractiveTerminal() {
     switch (cmd) {
       case "help":
         newHistory.push({
-          output: `Available system commands:
-  - ping gateway        : Test RTK token compression engine and savings ratio
-  - inspect gravityclaw : Query NanoClaw transactional mailbox & WRAI.TH memory
-  - inspect proxima     : Query Proxima desktop WebSocket bridge and event loop state
-  - inspect directx     : Benchmark GPU surface duplication latency (<5ms)
-  - verify tests        : Run full-portfolio verification status across 15 repos
-  - cat bio             : Print architect bio and contact information
+          output: `Available commands:
+  - ping gateway        : Test token reduction proxy
+  - inspect gravityclaw : Check SQLite task queue and memory state
+  - inspect proxima     : Check desktop WebSocket server bridge
+  - inspect directx     : Check DirectX screen capture latency
+  - verify tests        : View test suite pass counts
+  - cat bio             : View profile information
   - clear               : Clear terminal output`,
           type: "info"
         });
@@ -61,77 +62,68 @@ export function InteractiveTerminal() {
 
       case "ping gateway":
         newHistory.push({
-          output: `[free-ai-gateway :4097] Initiating RTK compression benchmark...
-  Payload: 3,420 AST prompt tokens -> RTK filtered to 1,984 tokens
-  Result: 42.0% token reduction achieved with zero semantic loss
-  Tier 1 Upstream Route: OpenCode daemon (DeepSeek V3 / Kimi K1.5) [ONLINE]
-  Latency: 11.4ms | Zero-auth fallback: ACTIVE`,
+          output: `[free-ai-gateway :4097] Testing token reduction filter:
+  Input: 3,420 prompt tokens -> Filtered to 1,984 tokens (42.0% reduction)
+  Upstream: Local daemon / cloud fallback active
+  Response Time: 11.4ms`,
           type: "success"
         });
         break;
 
       case "inspect gravityclaw":
         newHistory.push({
-          output: `[GravityClaw OS] NanoClaw IPC Subsystem:
-  - Mailbox Status: SQLite atomic queue (BEGIN IMMEDIATE)
-  - Monotonic Fencing Token: #8194 (monotonic increment, zero race conditions)
-  - WRAI.TH Context Scorer: Alpha=0.45, Beta=0.25, Deprecation Threshold=0.15
-  - Memory Ledger: 1,286 episodes verified, 0 contradiction loops
-  - RuFlo Threat Sentinel: 0 exfiltration alerts in last 1,000 turns`,
+          output: `[GravityClaw] Task Queue & Memory:
+  - Queue: SQLite atomic transaction queue
+  - Session Token: Monotonic fencing token #8194 active
+  - Context Retrieval: Multi-factor scoring function active
+  - Unit Tests: 1,286 tests passed across 85 suites`,
           type: "success"
         });
         break;
 
       case "inspect proxima":
         newHistory.push({
-          output: `[Proxima Desktop Harness]
-  - WebSocket Bridge: ws://127.0.0.1:5005/ws [CONNECTED]
-  - Event Loop Safeguard: Child process exit handlers bound (zero drain)
-  - Model Dispatcher: Multi-model switching active
-  - Python SDK Fixtures: 17/17 integration suites passed (691 tests)`,
+          output: `[Proxima] Desktop Bridge:
+  - Server: ws://127.0.0.1:5005/ws
+  - Child Process: Managed process lifecycle with exit handlers
+  - Clients: JavaScript and Python SDKs connected
+  - Tests: 17 integration suites passed (691 tests)`,
           type: "success"
         });
         break;
 
       case "inspect directx":
         newHistory.push({
-          output: `[DirectX Hardware Automation]
-  - Screen Duplication API: Direct3D 11 Surface Grab
-  - Frame Capture Latency: 3.8ms (Target: <5.0ms) [PASS]
-  - Input Dispatch: Win32 raw SendInput with anti-jitter smoothing
-  - Visual Grounding: Set-of-Marks coordinate mapping active`,
+          output: `[DirectX Automation]
+  - Screen Capture: Direct3D 11 Desktop Duplication API
+  - Frame Latency: 3.8ms average
+  - Input: Win32 SendInput calls
+  - Interface: PyQt6 HUD overlay`,
           type: "success"
         });
         break;
 
       case "verify tests":
         newHistory.push({
-          output: `===========================================================
-PORTFOLIO-WIDE EMPIRICAL TEST VERIFICATION STATUS
-===========================================================
-[PASS] GravityClaw               : 85/85 suites (1,286/1,286 tests passed)
-[PASS] Proxima                    : 17/17 suites (691/691 tests passed)
-[PASS] Aegis-Ai                   : 27/27 suites (406/406 tests passed)
-[PASS] eustace                    : 21/21 suites (340/340 tests passed)
-[PASS] sih2026-sanitation-tracker : Built-in node:sqlite driver verified
-[PASS] anti-slop-studio           : 5 redline rules, zero-emoji verified
-[PASS] Ferric                     : Cargo check, Ratatui TUI compiled
------------------------------------------------------------
-Total: 2,723 tests executed | 0 failures | 100% Reliability`,
+          output: `Project Test Status:
+  - GravityClaw : 85 suites, 1,286 tests (Pass)
+  - Proxima     : 17 suites, 691 tests (Pass)
+  - Aegis-Ai    : 27 suites, 406 tests (Pass)
+  - eustace     : 21 suites, 340 tests (Pass)
+  Total: 2,723 tests passed across repositories`,
           type: "success"
         });
         break;
 
       case "cat bio":
         newHistory.push({
-          output: `NOORUL AHAMED (ZED)
-Headline: Full-Stack Developer & AI Systems Builder
-Education: B.Tech Information Technology, PSVPEC, Anna University (2029)
-Email: noorulahamed07@gmail.com
-LinkedIn: https://www.linkedin.com/in/noorulahamedm/
-GitHub: https://github.com/NoorulAhameddev
-Location: Tamil Nadu, India (IST / UTC+5:30)
-Core Focus: Full-stack web platforms (Next.js, Node.js), autonomous agent OSs, and low-level systems runtimes.`,
+          output: `${USER_PROFILE.fullName} (${USER_PROFILE.moniker})
+Headline: ${USER_PROFILE.headline}
+Education: ${USER_PROFILE.degree}, ${USER_PROFILE.institution}, ${USER_PROFILE.affiliation} (${USER_PROFILE.graduationYear})
+Email: ${USER_PROFILE.email}
+Location: ${USER_PROFILE.location}
+GitHub: ${USER_PROFILE.githubUrl}
+LinkedIn: ${USER_PROFILE.linkedinUrl}`,
           type: "accent"
         });
         break;
@@ -143,7 +135,7 @@ Core Focus: Full-stack web platforms (Next.js, Node.js), autonomous agent OSs, a
 
       default:
         newHistory.push({
-          output: `Command not recognized: '${cmd}'. Type 'help' to see valid operations.`,
+          output: `Command not recognized: '${cmd}'. Type 'help' for available commands.`,
           type: "warning"
         });
         break;
@@ -161,18 +153,14 @@ Core Focus: Full-stack web platforms (Next.js, Node.js), autonomous agent OSs, a
   };
 
   return (
-    <section id="terminal" className="py-20 border-b border-white/[0.08] bg-[#0c0b09]">
+    <section id="terminal" className="py-16 border-b border-white/[0.08] bg-[#0c0b09]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">
-          <div className="flex items-center gap-2 font-mono text-xs text-[#c8965a] uppercase tracking-widest mb-2">
-            <TerminalIcon className="w-4 h-4" />
-            <span>Interactive Systems Inspection</span>
-          </div>
-          <h2 className="text-3xl font-extrabold text-[#faf7f3] font-mono uppercase tracking-tight">
-            Live IPC & Telemetry Terminal
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#faf7f3] font-mono uppercase tracking-tight">
+            Terminal Demos
           </h2>
-          <p className="mt-2 text-sm text-[#8d8780] font-mono">
-            Directly probe simulated subsystem endpoints across GravityClaw, free-ai-gateway, Proxima, and DirectX.
+          <p className="mt-1 text-sm text-[#8d8780] font-mono">
+            Simulated CLI checks for project components.
           </p>
         </div>
 
@@ -205,7 +193,7 @@ Core Focus: Full-stack web platforms (Next.js, Node.js), autonomous agent OSs, a
               <span className="w-2.5 h-2.5 rounded-full bg-[#3a3630]"></span>
               <span className="w-2.5 h-2.5 rounded-full bg-[#3a3630]"></span>
               <span className="w-2.5 h-2.5 rounded-full bg-[#3a3630]"></span>
-              <span className="ml-2 text-[11px] text-[#8d8780]">ipc://noorul-ahamed/runtime-eval</span>
+              <span className="ml-2 text-[11px] text-[#8d8780]">demo-terminal</span>
             </div>
             <button
               onClick={handleCopy}
@@ -218,7 +206,7 @@ Core Focus: Full-stack web platforms (Next.js, Node.js), autonomous agent OSs, a
           </div>
 
           {/* Terminal Scroll Area */}
-          <div className="p-4 sm:p-6 min-h-[340px] max-h-[500px] overflow-y-auto space-y-4">
+          <div className="p-4 sm:p-6 min-h-[300px] max-h-[460px] overflow-y-auto space-y-4">
             {history.map((entry, idx) => (
               <div key={idx} className="space-y-1">
                 {entry.command && (
@@ -265,7 +253,7 @@ Core Focus: Full-stack web platforms (Next.js, Node.js), autonomous agent OSs, a
               type="submit"
               className="px-3 py-1 rounded bg-[#1f1d19] border border-white/[0.1] text-[#c8965a] hover:bg-[#282522] text-[11px] font-mono uppercase tracking-wider"
             >
-              Exec
+              Run
             </button>
           </form>
         </div>
@@ -273,4 +261,3 @@ Core Focus: Full-stack web platforms (Next.js, Node.js), autonomous agent OSs, a
     </section>
   );
 }
-

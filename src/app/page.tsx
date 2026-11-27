@@ -11,7 +11,6 @@ import { SystemsMatrix } from "@/components/SystemsMatrix";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { PROJECTS, Project } from "@/data/projects";
-import { Layers } from "lucide-react";
 
 export default function Home() {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -20,9 +19,8 @@ export default function Home() {
   const categories = [
     "All",
     "Full-Stack Web",
-    "Systems & AI Runtimes",
-    "Autonomous Agents",
-    "Desktop & Hardware"
+    "Systems & Runtimes",
+    "Developer Tools"
   ];
 
   const filteredProjects = selectedCategory === "All"
@@ -40,19 +38,15 @@ export default function Home() {
       <InteractiveTerminal />
 
       {/* Featured Projects Section */}
-      <section id="projects" className="py-20 border-b border-white/[0.08] bg-[#0a0906]">
+      <section id="projects" className="py-16 border-b border-white/[0.08] bg-[#0a0906]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
-              <div className="flex items-center gap-2 font-mono text-xs text-[#c8965a] uppercase tracking-widest mb-2">
-                <Layers className="w-4 h-4" />
-                <span>Verified Codebases</span>
-              </div>
-              <h2 className="text-3xl font-extrabold text-[#faf7f3] font-mono uppercase tracking-tight">
-                Featured Projects & Systems
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#faf7f3] font-mono uppercase tracking-tight">
+                Featured Projects
               </h2>
-              <p className="mt-2 text-sm text-[#8d8780] font-mono">
-                Real software implementations operating across D:\Projects with 100% test reliability.
+              <p className="mt-1 text-sm text-[#8d8780] font-mono">
+                Web applications, developer tools, and systems projects.
               </p>
             </div>
 
@@ -93,7 +87,7 @@ export default function Home() {
 
       <Footer />
 
-      {/* Interactive Case Study Modal */}
+      {/* Case Study Modal */}
       <CaseStudyModal
         project={activeModalProject}
         onClose={() => setActiveModalProject(null)}

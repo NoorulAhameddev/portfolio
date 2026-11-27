@@ -2,7 +2,7 @@
 
 import React, { useEffect } from "react";
 import { Project } from "@/data/projects";
-import { X, CheckCircle, ExternalLink, Cpu, ShieldCheck } from "lucide-react";
+import { X, ExternalLink } from "lucide-react";
 
 interface CaseStudyModalProps {
   project: Project | null;
@@ -23,7 +23,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
       <div 
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-lg border border-white/[0.15] bg-[#100f0d] shadow-2xl p-6 sm:p-8 text-[#faf7f3]"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg border border-white/[0.15] bg-[#100f0d] shadow-2xl p-6 sm:p-8 text-[#faf7f3]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Bar */}
@@ -32,10 +32,6 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
             <div className="flex items-center gap-2 mb-2">
               <span className="font-mono text-[11px] text-[#c8965a] uppercase tracking-wider px-2 py-0.5 rounded border border-[#c8965a]/30 bg-[#1a1816]">
                 {project.category}
-              </span>
-              <span className="font-mono text-[11px] text-[#5a8f6e] flex items-center gap-1">
-                <CheckCircle className="w-3 h-3" />
-                <span>{project.status}</span>
               </span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold font-mono tracking-tight">
@@ -54,9 +50,9 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         {/* Narrative Description */}
         <div className="mb-6">
           <h3 className="text-xs font-mono uppercase tracking-wider text-[#8d8780] mb-2">
-            System Overview & Engineering Focus
+            Overview
           </h3>
-          <p className="text-sm sm:text-base text-[#c8c2bb] leading-relaxed font-sans">
+          <p className="text-sm text-[#c8c2bb] leading-relaxed font-sans">
             {project.description}
           </p>
         </div>
@@ -64,7 +60,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         {/* Metrics Table */}
         <div className="mb-6 p-4 rounded border border-white/[0.08] bg-[#0a0906]">
           <h3 className="text-xs font-mono uppercase tracking-wider text-[#8d8780] mb-3">
-            Empirical Performance & Verification Metrics
+            Details
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {project.metrics.map((m, idx) => (
@@ -80,7 +76,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         {project.architectureSnippet && (
           <div className="mb-6">
             <h3 className="text-xs font-mono uppercase tracking-wider text-[#8d8780] mb-2">
-              Architecture Pipeline & IPC Flow
+              Flow Diagram
             </h3>
             <pre className="p-4 rounded border border-white/[0.08] bg-[#060504] font-mono text-xs text-[#c8965a] overflow-x-auto leading-relaxed">
               {project.architectureSnippet}
@@ -88,10 +84,10 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
           </div>
         )}
 
-        {/* Key Architectural Innovations */}
+        {/* Key Features */}
         <div className="mb-6">
           <h3 className="text-xs font-mono uppercase tracking-wider text-[#8d8780] mb-3">
-            Key Architectural Innovations
+            Key Features
           </h3>
           <ul className="space-y-2 text-xs sm:text-sm text-[#c8c2bb] font-sans">
             {project.keyFeatures.map((feature, idx) => (
@@ -106,7 +102,7 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         {/* Tech Stack */}
         <div className="mb-8">
           <h3 className="text-xs font-mono uppercase tracking-wider text-[#8d8780] mb-2">
-            Technology Stack & Libraries
+            Tech Stack
           </h3>
           <div className="flex flex-wrap gap-2">
             {project.stack.map((item, idx) => (
@@ -123,16 +119,16 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
         {/* Modal Footer */}
         <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
           <div className="text-xs font-mono text-[#8d8780]">
-            Verified in D:\Projects hub
+            Repository: {project.id}
           </div>
           {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-4 py-2 rounded border border-[#c8965a]/50 bg-[#1f1d19] text-[#c8965a] hover:bg-[#c8965a] hover:text-[#0a0906] font-mono text-xs tracking-wider uppercase transition-all flex items-center gap-1.5"
+              className="px-4 py-2 rounded border border-white/[0.1] bg-[#181614] text-[#faf7f3] hover:border-[#c8965a]/50 hover:text-[#c8965a] font-mono text-xs tracking-wider uppercase transition-all flex items-center gap-1.5"
             >
-              <span>GitHub Specification</span>
+              <span>GitHub</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           )}
@@ -141,4 +137,3 @@ export function CaseStudyModal({ project, onClose }: CaseStudyModalProps) {
     </div>
   );
 }
-

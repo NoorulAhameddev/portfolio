@@ -1,125 +1,98 @@
 "use client";
 
 import React from "react";
-import { Cpu, Terminal, Database, Shield, Layers, Workflow } from "lucide-react";
+import { Code2, Globe, Database, Terminal } from "lucide-react";
 
-interface DomainSkill {
-  name: string;
-  level: "Architect" | "Expert" | "Production";
-  detail: string;
-}
-
-interface DomainGroup {
+interface SkillCategory {
   title: string;
   icon: React.ReactNode;
-  summary: string;
-  skills: DomainSkill[];
+  skills: { name: string; description: string }[];
 }
 
-const DOMAINS: DomainGroup[] = [
+const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Low-Level Systems & Hardware Automation",
-    icon: <Cpu className="w-4 h-4 text-[#c8965a]" />,
-    summary: "Sub-millisecond desktop capture, asynchronous systems programming, and raw OS hardware dispatch.",
+    title: "Programming Languages",
+    icon: <Code2 className="w-4 h-4 text-[#c8965a]" />,
     skills: [
-      { name: "DirectX Desktop Duplication", level: "Architect", detail: "Direct3D 11 GPU surface copying with <5ms frame latency" },
-      { name: "Rust & Tokio Runtime", level: "Expert", detail: "Async streaming parsers, multi-crate workspaces, Ratatui TUIs" },
-      { name: "Win32 Hardware Automation", level: "Expert", detail: "Raw SendInput dispatch, anti-jitter cursor smoothing, coordinate mapping" },
-      { name: "C++ & Native Addon Isolation", level: "Production", detail: "Native driver bridges and policy-safe node:sqlite fallbacks" }
+      { name: "TypeScript / JavaScript", description: "Primary language for frontend and backend applications" },
+      { name: "C", description: "Academic foundation, memory management, and data structures" },
+      { name: "Rust", description: "Systems programming, CLI applications, and Tokio async runtime" },
+      { name: "Python", description: "Automation scripts, SDKs, and local tooling" }
     ]
   },
   {
-    title: "Autonomous AI Agents & Memory Runtimes",
-    icon: <Workflow className="w-4 h-4 text-[#c8965a]" />,
-    summary: "Architecting multi-agent coordination, transactional message buses, and deterministic context retrieval.",
+    title: "Frontend Development",
+    icon: <Globe className="w-4 h-4 text-[#c8965a]" />,
     skills: [
-      { name: "NanoClaw Transactional Mailbox", level: "Architect", detail: "Monotonic session fencing, SQLite atomic queues, race prevention" },
-      { name: "RTK Token Compression", level: "Architect", detail: "AST frequency deduplication saving 42% on context payloads" },
-      { name: "WRAI.TH Context Scorer", level: "Architect", detail: "Multi-factor scoring formula with automatic contradiction deprecation" },
-      { name: "Multi-Agent Swarm Orchestration", level: "Expert", detail: "Parallel subagents, shared message boards, reactive waking" }
+      { name: "Next.js (App Router)", description: "Server components, routing, and full-stack web applications" },
+      { name: "React 19", description: "Component state, hooks, and clean UI interfaces" },
+      { name: "Tailwind CSS", description: "Responsive layouts, design tokens, and utility styling" },
+      { name: "HTML5 & CSS3", description: "Semantic markup, modern layout techniques, and accessibility" }
     ]
   },
   {
-    title: "Full-Stack Web & Distributed Infrastructure",
+    title: "Backend & Databases",
     icon: <Database className="w-4 h-4 text-[#c8965a]" />,
-    summary: "Building robust, scalable applications with modern React runtimes, persistent ORMs, and job queues.",
     skills: [
-      { name: "Next.js 16 & React 19", level: "Architect", detail: "App Router, Server Components, streaming generative UI" },
-      { name: "BullMQ & Redis Caching", level: "Expert", detail: "Distributed background workers, semantic embeddings cache" },
-      { name: "TypeScript & Strict Typechecking", level: "Expert", detail: "Zero-error policy across complex multi-package monorepos" },
-      { name: "Prisma ORM & PostgreSQL/SQLite", level: "Expert", detail: "Relational schema design, transactional migrations, ACID compliance" }
+      { name: "Node.js & Express", description: "REST APIs, middleware, and backend server routing" },
+      { name: "SQLite", description: "Local database storage using native node:sqlite and better-sqlite3" },
+      { name: "PostgreSQL & Prisma ORM", description: "Relational database models, migrations, and queries" },
+      { name: "Redis & BullMQ", description: "Key-value caching and background job queues" }
     ]
   },
   {
-    title: "Security, Defense & Heuristic Auditing",
-    icon: <Shield className="w-4 h-4 text-[#c8965a]" />,
-    summary: "Zero-compromise security posture, prompt injection sentinels, and automated anti-slop design rules.",
+    title: "Developer Tools & Environment",
+    icon: <Terminal className="w-4 h-4 text-[#c8965a]" />,
     skills: [
-      { name: "RuFlo AI Threat Defense", level: "Architect", detail: "Regex and semantic sentinels stopping prompt injection and exfiltration" },
-      { name: "AES-256-GCM Key Normalization", level: "Expert", detail: "32-byte authenticated envelope encryption for secrets" },
-      { name: "Anti-Slop Design Systems", level: "Architect", detail: "AST redline rules eliminating generic UI templates and enforcing zero emojis" },
-      { name: "Empirical Test Automation", level: "Expert", detail: "Vitest, Jest, and integration runners with 100% pass mandate" }
+      { name: "Git & GitHub", description: "Version control, branching, commits, and repository management" },
+      { name: "Vitest & Jest", description: "Unit testing, integration testing, and test automation" },
+      { name: "Electron", description: "Desktop application wrappers and local IPC bridges" },
+      { name: "PowerShell & Bash", description: "Terminal scripting, package management, and system automation" }
     ]
   }
 ];
 
 export function SystemsMatrix() {
   return (
-    <section id="systems" className="py-20 border-b border-white/[0.08] bg-[#0a0906]">
+    <section id="systems" className="py-16 border-b border-white/[0.08] bg-[#0a0906]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-12">
-          <div className="flex items-center gap-2 font-mono text-xs text-[#c8965a] uppercase tracking-widest mb-2">
-            <Layers className="w-4 h-4" />
-            <span>Core Capabilities</span>
-          </div>
-          <h2 className="text-3xl font-extrabold text-[#faf7f3] font-mono uppercase tracking-tight">
-            Systems & Architecture Matrix
+        <div className="mb-10">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#faf7f3] font-mono uppercase tracking-tight">
+            Skills & Technologies
           </h2>
-          <p className="mt-2 text-sm text-[#8d8780] font-mono">
-            Engineering depth across low-level runtimes, autonomous agents, distributed web systems, and security defense.
+          <p className="mt-1 text-sm text-[#8d8780] font-mono">
+            Languages, frameworks, databases, and tools I work with.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {DOMAINS.map((domain, idx) => (
+          {SKILL_CATEGORIES.map((category, idx) => (
             <div
               key={idx}
-              className="rounded-lg border border-white/[0.08] bg-[#121110] p-6 hover:border-[#c8965a]/30 transition-colors"
+              className="rounded-lg border border-white/[0.08] bg-[#121110] p-6"
             >
               {/* Header */}
-              <div className="flex items-center gap-2.5 mb-2">
+              <div className="flex items-center gap-2.5 mb-4">
                 <div className="p-2 rounded border border-white/[0.06] bg-[#181614]">
-                  {domain.icon}
+                  {category.icon}
                 </div>
                 <h3 className="text-base font-bold font-mono text-[#faf7f3]">
-                  {domain.title}
+                  {category.title}
                 </h3>
               </div>
-              <p className="text-xs text-[#8d8780] font-sans mb-5 leading-relaxed">
-                {domain.summary}
-              </p>
 
               {/* Skills List */}
-              <div className="space-y-3 font-mono">
-                {domain.skills.map((skill, sIdx) => (
+              <div className="space-y-2.5 font-mono">
+                {category.skills.map((skill, sIdx) => (
                   <div
                     key={sIdx}
-                    className="p-3 rounded border border-white/[0.04] bg-[#0c0b09] hover:bg-[#141311] transition-colors"
+                    className="p-3 rounded border border-white/[0.04] bg-[#0c0b09]"
                   >
-                    <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-semibold text-[#faf7f3]">{skill.name}</span>
-                      <span
-                        className={`text-[10px] uppercase px-1.5 py-0.5 rounded border ${
-                          skill.level === "Architect"
-                            ? "text-[#c8965a] border-[#c8965a]/30 bg-[#1f1d19]"
-                            : "text-[#c8c2bb] border-white/[0.1] bg-[#161513]"
-                        }`}
-                      >
-                        {skill.level}
-                      </span>
+                    <div className="text-xs font-semibold text-[#faf7f3] mb-0.5">
+                      {skill.name}
                     </div>
                     <div className="text-[11px] text-[#8d8780] font-sans leading-tight">
-                      {skill.detail}
+                      {skill.description}
                     </div>
                   </div>
                 ))}
@@ -131,4 +104,3 @@ export function SystemsMatrix() {
     </section>
   );
 }
-

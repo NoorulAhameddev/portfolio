@@ -61,7 +61,7 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
           onClick={() => onOpenCaseStudy(project)}
           className="text-xs font-mono text-[#faf7f3] hover:text-[#c8965a] flex items-center gap-1.5 transition-colors"
         >
-          <span>Architecture Blueprint</span>
+          <span>View Project</span>
           <ChevronRight className="w-3.5 h-3.5 text-[#c8965a] group-hover:translate-x-1 transition-transform" />
         </button>
         {project.githubUrl && (
@@ -70,7 +70,7 @@ export function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#8d8780] hover:text-[#faf7f3] transition-colors p-1"
-            title="Repository Specification"
+            title="GitHub"
           >
             <ExternalLink className="w-3.5 h-3.5" />
           </a>

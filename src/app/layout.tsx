@@ -2,19 +2,19 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Noorul Ahamed | Senior AI Systems & Autonomous Agent Architect",
-  description: "Senior Autonomous Generalist, AI Systems Architect, and Full-Stack Engineer. Builder of GravityClaw, free-ai-gateway, Proxima, and Aegis-Ai.",
+  title: "Noorul Ahamed (Zed) | Full-Stack Developer",
+  description: "Noorul Ahamed (Zed) - B.Tech Information Technology student at PSVPEC, Anna University. Full-stack developer building projects with Next.js, React, Node.js, and TypeScript.",
   keywords: [
     "Noorul Ahamed",
-    "AI Systems Architect",
-    "Autonomous Agents",
-    "GravityClaw",
-    "free-ai-gateway",
-    "Proxima",
-    "Systems Engineer",
+    "Zed",
+    "Full-Stack Developer",
     "Next.js",
-    "Rust",
-    "DirectX"
+    "React",
+    "Node.js",
+    "TypeScript",
+    "B.Tech IT",
+    "PSVPEC",
+    "Anna University"
   ],
   authors: [{ name: "Noorul Ahamed" }],
 };

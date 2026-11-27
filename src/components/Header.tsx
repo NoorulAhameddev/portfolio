@@ -30,17 +30,17 @@ export function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-wider text-[#c8c2bb]">
           <a href="#about" className="hover:text-[#faf7f3] transition-colors">
-            Profile & Education
+            Education
           </a>
           <a href="#projects" className="hover:text-[#faf7f3] transition-colors">
             Projects
           </a>
           <a href="#terminal" className="hover:text-[#faf7f3] transition-colors flex items-center gap-1.5 text-[#c8965a]">
             <Terminal className="w-3.5 h-3.5" />
-            <span>IPC Terminal</span>
+            <span>Demos</span>
           </a>
           <a href="#systems" className="hover:text-[#faf7f3] transition-colors">
-            Skills Matrix
+            Skills
           </a>
           <a href="#contact" className="hover:text-[#faf7f3] transition-colors">
             Contact
@@ -88,7 +88,7 @@ export function Header() {
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-[#c8c2bb] hover:text-[#faf7f3]"
           >
-            Profile & Education
+            Education
           </a>
           <a
             href="#projects"
@@ -102,14 +102,14 @@ export function Header() {
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-[#c8965a] hover:text-[#faf7f3]"
           >
-            IPC Terminal
+            Demos
           </a>
           <a
             href="#systems"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-[#c8c2bb] hover:text-[#faf7f3]"
           >
-            Skills Matrix
+            Skills
           </a>
           <a
             href="#contact"

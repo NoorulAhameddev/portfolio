@@ -22,7 +22,6 @@ export function Footer() {
             </div>
             <p className="text-[11px] text-[#6b6560] max-w-lg">
               {USER_PROFILE.fullName} &middot; {USER_PROFILE.institution}, {USER_PROFILE.affiliation} &middot; {USER_PROFILE.location}.
-              Constructed strictly according to Anti-Slop Studio design principles with zero emojis.
             </p>
           </div>
 
@@ -69,11 +68,10 @@ export function Footer() {
         {/* Sub-footer colophon */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#6b6560]">
           <div>
-            &copy; 2026 {USER_PROFILE.fullName}. All rights reserved. Hub: D:\Projects.
+            &copy; 2026 {USER_PROFILE.fullName}.
           </div>
           <div className="flex items-center gap-2">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#5a8f6e]"></span>
-            <span>Next.js 16 &middot; React 19 &middot; Tailwind CSS &middot; 2,700+ Verified Tests</span>
+            <span>Built with Next.js, React, and Tailwind CSS</span>
           </div>
         </div>
       </div>
